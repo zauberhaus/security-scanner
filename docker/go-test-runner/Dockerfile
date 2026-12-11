@@ -1,9 +1,11 @@
 # Test image: everything to build and test GUI examples like ui_shell/examples:
 # Go with cgo, GTK and WebKit (Wails), Playwright with Chromium, Xvfb for a
 # display, gocover-cobertura and gotestfmt. The versions come from
-# scripts/go-test-runner-tools.env. Build with scripts/build.sh -x.
+# scripts/go.env and scripts/go-test-runner-tools.env. Build with scripts/build.sh -x.
 
-FROM golang:1.27 AS go
+# The Go release of scripts/go.env, which the builds pass as a build argument.
+ARG GO_VERSION=1.27.5
+FROM golang:${GO_VERSION} AS go
 FROM debian:trixie-slim
 
 COPY --from=go /usr/local/go /usr/local/go

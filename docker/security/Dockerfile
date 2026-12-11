@@ -1,10 +1,12 @@
 # Security scanner image: Go plus govulncheck, gosec and gitleaks, installed once
 # instead of compiled on every run. The versions come from
-# scripts/security-tools.env. Build with scripts/build.sh.
+# scripts/go.env and scripts/security-tools.env. Build with scripts/build.sh.
 
 # Debian slim plus the Go toolchain copied from the golang image: the full
 # golang image adds ~500 MB (mercurial, subversion, ...) that is not needed.
-FROM golang:1.27 AS go
+# The Go release of scripts/go.env, which the builds pass as a build argument.
+ARG GO_VERSION=1.27.5
+FROM golang:${GO_VERSION} AS go
 FROM debian:trixie-slim
 
 COPY --from=go /usr/local/go /usr/local/go

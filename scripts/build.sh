@@ -72,12 +72,12 @@ if $WAILS; then
 fi
 
 build_args=()
-while IFS='=' read -r key value; do
+while IFS='=' read -r key value || [ -n "$key" ]; do
   case $key in
     ''|\#*) continue ;;
   esac
   build_args+=(--build-arg "$key=$value")
-done < "$envfile"
+done < <(cat scripts/go.env "$envfile")
 
 echo "==> building $IMAGE:$TAG ($PLATFORMS)"
 # A multi-platform image cannot be loaded into a classic Docker image store, so

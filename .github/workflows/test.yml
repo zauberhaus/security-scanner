@@ -21,6 +21,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Check the Go version
+        run: |
+          # Every Dockerfile defaults GO_VERSION to the Go release of scripts/go.env.
+          . scripts/go.env
+          status=0
+          for f in docker/*/Dockerfile*; do
+            grep -qx "ARG GO_VERSION=$GO_VERSION" "$f" || { echo "::error file=$f::ARG GO_VERSION is not $GO_VERSION (scripts/go.env)"; status=1; }
+          done
+          exit $status
+
       - name: Check Dockerfile syntax and build rules
         run: |
           # Parses each Dockerfile and runs BuildKit's built-in lint rules

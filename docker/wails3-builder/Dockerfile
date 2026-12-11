@@ -1,6 +1,6 @@
 # Wails build image: Go, wails3 and garble, the GUI libraries, the Windows
 # installer maker and the AppImage tooling, installed once instead of on every
-# run. The versions come from scripts/wails3-builder-tools.env.
+# run. The versions come from scripts/go.env and scripts/wails3-builder-tools.env.
 #
 # .github/workflows/wails3-builder.yml builds it for linux/amd64 and linux/arm64 on
 # native runners when a release is published. To pick up newer packages, change
@@ -12,8 +12,8 @@
 # them. wails3 links against GTK and WebKitGTK, so it can only be built after
 # the packages are installed.
 
-# The Go release of go.mod ("1.27" is the latest 1.27.x).
-ARG GO_VERSION=1.27
+# The Go release of scripts/go.env, which the builds pass as a build argument.
+ARG GO_VERSION=1.27.5
 FROM golang:${GO_VERSION} AS go
 # The tests and the API check files of Go itself are not needed to build.
 RUN rm -rf /usr/local/go/test /usr/local/go/api

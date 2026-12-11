@@ -18,6 +18,7 @@ All are built for `linux/amd64` and `linux/arm64` and tagged `X.Y.Z`, `X.Y`, `la
 | Path | Purpose |
 | --- | --- |
 | `docker/security/`, `docker/go-test-runner/`, `docker/wails3-builder/` | The images |
+| `scripts/go.env` | The Go release of all images, passed as a build argument |
 | `scripts/security-tools.env`, `go-test-runner-tools.env`, `wails3-builder-tools.env` | Tool versions, passed as build arguments |
 | `scripts/build.sh` | Local build, optional push (`-p`), go-test-runner image (`-x`) |
 | `scripts/tests.sh` | Runs the *Test* checks locally |

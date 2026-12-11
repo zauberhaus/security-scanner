@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Prints the "Versions" section of the release notes in Markdown: for each
-# image the tools it contains (from scripts/*-tools.env and the Dockerfiles) and
+# image the tools it contains (from scripts/go.env, scripts/*-tools.env and the Dockerfiles) and
 # its base image. Used by the Release Check workflow.
 
 set -euo pipefail
@@ -19,9 +19,12 @@ section() {
 
 printf '## Versions\n'
 
+. scripts/go.env
+
 section 'security-scanner'
 (
   . scripts/security-tools.env
+  row Go "$GO_VERSION"
   row govulncheck "$GOVULNCHECK_VERSION"
   row gosec "$GOSEC_VERSION"
   row gitleaks "$GITLEAKS_VERSION"
@@ -31,6 +34,7 @@ section 'security-scanner'
 section 'go-test-runner'
 (
   . scripts/go-test-runner-tools.env
+  row Go "$GO_VERSION"
   row Playwright "$PLAYWRIGHT_VERSION"
   row Node.js "$NODE_VERSION"
   row gocover-cobertura "$GOCOVER_COBERTURA_VERSION"

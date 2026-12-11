@@ -17,6 +17,7 @@ concurrency:
 env:
   IMAGE: ghcr.io/${{ github.repository_owner }}/security-scanner
   DOCKERFILE: docker/security/Dockerfile
+  GO_ENV: scripts/go.env
   TOOLS_ENV: scripts/security-tools.env
 
 jobs:
@@ -66,7 +67,7 @@ jobs:
         run: |
           {
             echo 'args<<EOF'
-            grep -E '^[A-Z_]+=' "$TOOLS_ENV"
+            grep -hE '^[A-Z_]+=' "$GO_ENV" "$TOOLS_ENV"
             echo EOF
           } >> "$GITHUB_OUTPUT"
 
@@ -120,9 +121,10 @@ jobs:
       - name: Describe tools
         id: tools
         run: |
+          . "$GO_ENV"
           . "$TOOLS_ENV"
           # Shown as the package description on ghcr.io.
-          echo "description=Go with govulncheck $GOVULNCHECK_VERSION, gosec $GOSEC_VERSION, gitleaks $GITLEAKS_VERSION and golangci $GOLANGCI_VERSION" >> "$GITHUB_OUTPUT"
+          echo "description=Go $GO_VERSION with govulncheck $GOVULNCHECK_VERSION, gosec $GOSEC_VERSION, gitleaks $GITLEAKS_VERSION and golangci $GOLANGCI_VERSION" >> "$GITHUB_OUTPUT"
 
       - uses: actions/download-artifact@v8
         with:

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/zauberhaus/security-scanner/compare/v1.5.0...v1.5.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* use fixed go version for builds ([113cda4](https://github.com/zauberhaus/security-scanner/commit/113cda4a18cf80de4eca2879bf6a286b9b224146))
+
 ## [1.5.0](https://github.com/zauberhaus/security-scanner/compare/v1.4.0...v1.5.0) (2026-11-24)
 
 
